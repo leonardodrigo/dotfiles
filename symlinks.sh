@@ -20,12 +20,13 @@ link() {
     mv "$dst" "$dst.bak"
   fi
 
-  ln -sf "$src" "$dst"
+  ln -sfn "$src" "$dst"
   success "$src -> $dst"
 }
 
 # Zed
 link "$DOTFILES/zed/settings.json" "$HOME/.config/zed/settings.json"
 link "$DOTFILES/zed/keymap.json" "$HOME/.config/zed/keymap.json"
+link "$DOTFILES/zed/themes" "$HOME/.config/zed/themes"
 
 print -P "\n%F{green}Done.%f"
