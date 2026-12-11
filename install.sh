@@ -30,4 +30,4 @@ else
 fi
 success "zed $(zed --version 2>/dev/null | head -1)"
 
-print -P "\n%F{green}Done.%f Run ./symlinks.sh to link configs."
+print -P "\n%F{green}Done.%f"

@@ -1,21 +1,14 @@
 # dotfiles
- 
-## Usage
- 
+
+macOS configs, installed as symlinks into `~/.config`.
+
+## Install
+
 ```sh
 git clone https://github.com/leonardodrigo/dotfiles.git ~/dotfiles
 cd ~/dotfiles
-chmod +x install.sh symlinks.sh
-./install.sh
-./symlinks.sh
+make bootstrap
 ```
- 
-## Structure
- 
-```
-dotfiles/
-├── install.sh
-├── symlinks.sh
-└── zed/
-    └── settings.json
-```
+
+Zed installs its own extensions on first launch, from `auto_install_extensions`
+in `zed/settings.json`.
