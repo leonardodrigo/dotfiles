@@ -77,6 +77,16 @@
     }
   },
 
+  // Escape to normal mode. A lone j or k waits for the next key before
+  // it is inserted.
+  {
+    "context": "vim_mode == insert",
+    "bindings": {
+      "j j": "vim::NormalBefore",
+      "k k": "vim::NormalBefore"
+    }
+  },
+
   // Also from the dock and the terminal, not just the editor
   {
     "context": "Dock || Editor || Terminal",
