@@ -26,5 +26,6 @@ link() {
 
 # Zed
 link "$DOTFILES/zed/settings.json" "$HOME/.config/zed/settings.json"
+link "$DOTFILES/zed/keymap.json" "$HOME/.config/zed/keymap.json"
 
 print -P "\n%F{green}Done.%f"

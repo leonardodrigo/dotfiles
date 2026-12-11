@@ -1,0 +1,90 @@
+// Zed keymap - https://zed.dev/docs/key-bindings
+// Leader is `space`; "space f f" == <leader>ff. Zed's own vim bindings stay
+// active unless overridden here (`space , v` lists them).
+[
+  {
+    "context": "Terminal",
+    "bindings": {
+      "shift-enter": ["terminal::SendText", "\u001b\r"] // newline, not submit
+    }
+  },
+
+  // Normal, visual and operator-pending
+  {
+    "context": "VimControl && !menu",
+    "bindings": {
+      // find
+      "space space": "file_finder::Toggle",
+      "space f f": "file_finder::Toggle",
+      "space f g": "pane::DeploySearch",
+      "space f b": "tab_switcher::Toggle",
+      "space f s": "outline::Toggle",
+      "space f p": "project_symbols::Toggle",
+
+      // files and panels
+      "space w": "workspace::Save",
+      "space q": "pane::CloseActiveItem",
+      "space e": "project_panel::ToggleFocus",
+      "space t": "terminal_panel::ToggleFocus",
+      "space a": "agent::ToggleFocus",
+
+      // code
+      "space c a": "editor::ToggleCodeActions",
+      "space c r": "editor::Rename",
+      "space c f": "editor::Format",
+      "space c d": "diagnostics::Deploy",
+      "space c i": "editor::GoToImplementation",
+      "space c h": "editor::ToggleInlayHints",
+      "space /": "editor::ToggleComments",
+
+      // git
+      "space g g": "git_panel::ToggleFocus",
+      "space g d": "git::Diff",
+      "space g b": "editor::ToggleGitBlameInline",
+
+      // config
+      "space , s": "zed::OpenSettings",
+      "space , d": "zed::OpenDefaultSettings",
+      "space , k": "zed::OpenKeymap",
+      "space , v": "vim::OpenDefaultKeymap"
+    }
+  },
+
+  {
+    "context": "vim_mode == normal && !VimWaiting && !menu",
+    "bindings": {
+      "g d": "editor::GoToDefinition",
+      "g y": "editor::GoToTypeDefinition",
+      "g r": "editor::FindAllReferences",
+      "g h": "editor::Hover",
+
+      "] d": "editor::GoToDiagnostic",
+      "[ d": "editor::GoToPreviousDiagnostic",
+      "] c": "editor::GoToHunk", // git change
+      "[ c": "editor::GoToPreviousHunk",
+
+      "alt-j": "editor::MoveLineDown",
+      "alt-k": "editor::MoveLineUp"
+    }
+  },
+
+  {
+    "context": "vim_mode == visual && !menu",
+    "bindings": {
+      "space /": "editor::ToggleComments",
+      "alt-j": "editor::MoveLineDown",
+      "alt-k": "editor::MoveLineUp"
+    }
+  },
+
+  // Also from the dock and the terminal, not just the editor
+  {
+    "context": "Dock || Editor || Terminal",
+    "bindings": {
+      "ctrl-h": ["workspace::ActivatePaneInDirection", "Left"],
+      "ctrl-j": ["workspace::ActivatePaneInDirection", "Down"],
+      "ctrl-k": ["workspace::ActivatePaneInDirection", "Up"],
+      "ctrl-l": ["workspace::ActivatePaneInDirection", "Right"]
+    }
+  }
+]
